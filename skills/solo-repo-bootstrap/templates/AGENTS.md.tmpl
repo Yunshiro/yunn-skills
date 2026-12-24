@@ -1,0 +1,58 @@
+<!-- solo-repo-bootstrap v1 -->
+# AGENTS
+
+{{PROJECT_NAME}} — {{ONE_LINE_DESCRIPTION}}
+
+- Stack: {{LANGUAGES_AND_RUNTIMES}}
+- Package manager / lockfile: {{PACKAGE_MANAGER_AND_LOCKFILE}}
+- Layout: {{KEY_DIRECTORIES_AND_PURPOSES}}
+
+## Commands
+
+Requirements: {{REQUIRED_TOOLCHAIN}}
+
+```sh
+{{INSTALL_COMMAND}}       # install dependencies
+{{CHECK_COMMAND}}         # unified full check
+{{LINT_COMMAND}}          # lint
+{{TYPECHECK_COMMAND}}     # typecheck (omit if not applicable)
+{{TEST_COMMAND}}          # tests
+{{BUILD_COMMAND}}         # build (omit if not applicable)
+```
+
+Elsewhere:
+{{PROJECT_SPECIFIC_COMMANDS}}
+
+## Conventions and non-goals
+
+- {{KEY_CONVENTIONS}}
+- {{GENERATED_OR_SENSITIVE_PATHS}}
+- {{NON_GOALS_AND_KNOWN_GAPS}}
+- Repository docs and comments are written in {{DOC_LANGUAGE}}.
+
+## Lightweight workflow
+
+- Default solo change: make the change, add/update tests, run `{{CHECK_COMMAND}}`, review with `REVIEW.md`, then commit and push the default branch. No Issue, branch, or PR required for low/medium solo changes.
+- Issues are optional backlog notes for multi-session ideas; reference with `Refs #N` when useful.
+- High-risk changes: short branch, PR with verification evidence and rollback, CI green, fresh-context adversarial review, pre-release first. High-risk paths are listed in `REVIEW.md`.
+- Bug fixes start with a failing regression test. No unrelated refactors; new ideas get their own task/Issue.
+- When a review comment repeats, encode it in `REVIEW.md`, lint rules, or a test.
+- Do not require 1 approval on a solo-maintainer repo (GitHub rejects self-approval). External contributor PRs always get human review; AI review is never human approval.
+- Releases: update `CHANGELOG.md`, bump versions, refresh lockfiles if manifests change, tag and publish with release notes.
+
+## Risk levels
+
+| Risk | Examples | Gate |
+|---|---|---|
+| Low | Docs, comments, tests, examples, behavior-preserving cleanup | Unified check passes |
+| Medium | Normal features, bug fixes, small dependency updates | Check + review rules + self-review of diff |
+| High | {{HIGH_RISK_PATHS}} | Above + PR + CI + fresh-context review + pre-release + rollback |
+
+Security vulnerabilities are not reported in public Issues; use the private channel in `SECURITY.md` (if absent, contact the maintainer privately).
+
+## Done
+
+- Verification evidence attached/reported (actual `{{CHECK_COMMAND}}` result; honest if a toolchain is missing).
+- Tests added or updated; bug fixes include the failing regression test.
+- Scope matches the task and `git status` shows no unrelated changes.
+- User-visible behavior/docs/changelog updated where relevant.

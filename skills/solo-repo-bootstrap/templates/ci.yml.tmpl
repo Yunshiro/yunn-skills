@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: ["{{DEFAULT_BRANCH}}"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: "{{RUNNER_IMAGE}}"
+    steps:
+      - uses: actions/checkout@v4
+      # Add real setup/install steps for the detected stack here (official setup actions preferred).
+      # Example: cache/install dependencies with the repo's package manager.
+      - name: Check
+        run: "{{CHECK_COMMAND}}"

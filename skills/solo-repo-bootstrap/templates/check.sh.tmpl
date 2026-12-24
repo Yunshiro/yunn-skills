@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Unified check entry point. Fill with only checks that actually exist in the repo.
+set -eu
+
+{{FORMAT_CHECK_IF_CONFIGURED}}
+{{LINT_COMMAND}}
+{{TYPECHECK_COMMAND}}
+{{TEST_COMMAND}}
+{{BUILD_COMMAND}}

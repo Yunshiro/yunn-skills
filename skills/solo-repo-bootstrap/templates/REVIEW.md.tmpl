@@ -1,0 +1,9 @@
+# Review focus
+
+- Only report issues that affect behavior, data, API compatibility, security, or correctness of docs/examples.
+- Do not report formatting, naming, style, dead code, or anything already covered by linters.
+- Every finding must include: `file:line`, a concrete failure scenario (preferably a failing test), and whether it is pre-existing.
+- At most 2 nits. Skip generated files ({{GENERATED_DIRS}}), lockfiles ({{LOCKFILES}}), vendored code, and build output; only flag a lockfile if it is stale relative to the manifests.
+- High-risk paths:
+{{HIGH_RISK_PATH_BULLETS}}
+- End with a summary counting findings by severity. If none, write: "No issues".

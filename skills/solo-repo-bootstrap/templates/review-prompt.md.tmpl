@@ -1,0 +1,15 @@
+Review the current branch against the default branch `{{DEFAULT_BRANCH}}`.
+
+First read:
+- `AGENTS.md`: project conventions and Done criteria
+- `REVIEW.md`: review scope, exclusions, output format and high-risk paths
+
+Requirements:
+- Do not modify any files.
+- Only report real issues affecting behavior, data, compatibility, security, or correctness of docs/examples.
+- For each finding include `file:line`, a concrete failure scenario or reproduction, severity, and whether it is pre-existing.
+- Do not report formatting, naming, dead code, or anything lint already covers.
+- If there are no issues, output "No issues".
+- End with suggested verification commands.
+
+Use `git diff {{DEFAULT_BRANCH}}...HEAD` to inspect the changes.

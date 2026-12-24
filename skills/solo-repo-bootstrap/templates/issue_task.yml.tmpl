@@ -1,0 +1,20 @@
+name: Task
+description: Feature, bug fix, or documentation task
+title: "[Task] "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What & why
+      description: What is the problem or need?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Done when
+      description: How will we know this is finished?
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
